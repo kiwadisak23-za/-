@@ -1,0 +1,128 @@
+/* ===== พื้นฐานของเว็บ ===== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f5f5f5;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* ===== Header ===== */
+header {
+  background: #ff9800;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+header p {
+  margin: 10px 0 0 0;
+  font-size: 18px;
+}
+
+/* ===== Section ===== */
+section {
+  background: white;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 800px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+section h2 {
+  margin-top: 0;
+  color: #ff9800;
+}
+
+/* ===== ปุ่ม Google Maps / นำทาง ===== */
+.map-button {
+  display: inline-block;
+  margin: 10px 5px 0 0;
+  background: #4CAF50;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.map-button:hover {
+  background: #43a047;
+}
+
+/* ===== ฟอร์มรีวิว ===== */
+#reviewInput {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  font-size: 16px;
+}
+
+#submitReview {
+  background: #ff5722;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  margin-top: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+#submitReview:hover {
+  background: #e64a19;
+}
+
+/* ===== ส่วนแสดงรีวิว ===== */
+#reviewList {
+  margin-top: 20px;
+}
+
+.reviewItem {
+  background: #f1f1f1;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #eee;
+  text-align: center;
+  padding: 20px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* ===== Responsive มือถือ ===== */
+@media (max-width: 600px) {
+  .map-button, #submitReview {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+  }
+  
+  section {
+    margin: 15px 10px;
+    padding: 15px;
+  }
+  
+  header h1 {
+    font-size: 26px;
+  }
+  
+  header p {
+    font-size: 16px;
+  }
+}

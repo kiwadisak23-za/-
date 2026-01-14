@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- ชื่อที่แสดงบนแท็บเบราว์เซอร์ -->
+  <title>เจ๊แอนการค้า</title>
+
+  <!-- เชื่อมไฟล์ CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ส่วนหัวเว็บ -->
+  <header>
+    <h1>เจ๊แอนการค้า</h1>
+    <p>ร้านขายของชำ ราคากันเอง ใกล้บ้านคุณ</p>
+  </header>
+
+  <!-- แนะนำร้าน -->
+  <section>
+    <h2>เกี่ยวกับร้าน</h2>
+    <p>
+      เจ๊แอนการค้าเป็นร้านขายของชำ
+      จำหน่ายสินค้าจำเป็นในชีวิตประจำวัน
+      เปิดบริการทุกวัน (บริหารงานโดยเจ๊มิว)
+    </p>
+  </section>
+
+  <!-- ช่องทางติดต่อ -->
+  <section>
+    <h2>ติดต่อร้าน</h2>
+
+    <p>📞 โทร: 098-725-0631</p>
+    <p>💬 LINE: @jean_shop</p>
+
+    <!-- ปุ่มไป Google Maps -->
+    <a
+      href="https://www.google.com/maps?q=7.9534829,99.4131043"
+      target="_blank"
+      class="map-button"
+    >
+      📍 กดดูที่ตั้งร้าน (Google Maps)
+    </a>
+  </section>
+
+  <!-- รีวิวร้อนจากลูกค้า -->
+  <section>
+    <h2>รีวิวจากลูกค้า</h2>
+
+    <!-- ฟอร์มกรอกรีวิว -->
+    <textarea id="reviewInput" placeholder="เขียนรีวิวของคุณ..." rows="3" style="width:100%; padding:10px;"></textarea>
+    <button id="submitReview">ส่งรีวิว</button>
+
+    <!-- แสดงรีวิวทั้งหมด -->
+    <div id="reviewList"></div>
+  </section>
+
+  <!-- ส่วนท้าย -->
+  <footer>
+    <p>© 2026 เจ๊แอนการค้า</p>
+    <p>เปิดทุกวัน: 08:00 - 22:00 น.</p>
+  </footer>
+
+  <!-- JavaScript สำหรับฟอร์มรีวิว -->
+  <script>
+    const submitBtn = document.getElementById('submitReview');
+    const reviewInput = document.getElementById('reviewInput');
+    const reviewList = document.getElementById('reviewList');
+
+    // โหลดรีวิวจาก LocalStorage
+    let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+
+    // ฟังก์ชันแสดงรีวิว
+    function displayReviews() {
+      reviewList.innerHTML = '';
+      reviews.forEach((rev) => {
+        const div = document.createElement('div');
+        div.className = 'reviewItem';
+        div.textContent = rev;
+        reviewList.appendChild(div);
+      });
+    }
+
+    // แสดงรีวิวตอนโหลดหน้าเว็บ
+    displayReviews();
+
+    // เมื่อกดปุ่มส่งรีวิว
+    submitBtn.addEventListener('click', () => {
+      const text = reviewInput.value.trim();
+      if (text) {
+        reviews.push(text); // เก็บใน array
+        localStorage.setItem('reviews', JSON.stringify(reviews)); // เก็บใน browser
+        displayReviews(); // แสดงทันที
+        reviewInput.value = ''; // ล้างกล่องข้อความ
+      } else {
+        alert('กรุณาเขียนรีวิวก่อนส่ง!');
+      }
+    });
+  </script>
+
+</body>
+</html>
